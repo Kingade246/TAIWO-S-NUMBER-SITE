@@ -1,0 +1,34 @@
+{% extends 'market/base.html' %}
+{% block content %}
+  <h2 class="text-2xl font-bold mb-4">Your Cart</h2>
+  <div class="bg-white p-4 rounded shadow">
+    {% if items %}
+      <ul>
+        {% for item in items %}
+          <li class="flex justify-between py-2">
+            <div>
+              <div class="font-mono">{{ item.number.value }}</div>
+              <div class="text-sm text-gray-500">₦{{ item.number.price }} x {{ item.quantity }}</div>
+            </div>
+            <div>
+              <a href="/cart/remove/{{ item.id }}/" class="text-red-500">Remove</a>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+      <div class="mt-4">Total: ₦{{ total }}</div>
+      <form method="post" action="/checkout/">{% csrf_token %}
+        <div class="mt-2">
+          <label class="block">Choose Gateway</label>
+          <select name="gateway" class="p-2 border">
+            <option value="paystack">Paystack</option>
+            <option value="flutterwave">Flutterwave</option>
+          </select>
+        </div>
+        <button class="mt-4 bg-indigo-600 text-white px-4 py-2 rounded">Proceed to Checkout</button>
+      </form>
+    {% else %}
+      <p>Your cart is empty.</p>
+    {% endif %}
+  </div>
+{% endblock %}

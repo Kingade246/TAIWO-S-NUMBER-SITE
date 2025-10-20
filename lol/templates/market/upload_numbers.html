@@ -1,0 +1,126 @@
+{% extends 'market/base.html' %}
+{% block content %}
+<div class="max-w-4xl mx-auto">
+  <!-- Page Header -->
+  <div class="glassmorphism p-6 rounded-xl mb-8" data-aos="fade-down">
+    <h1 class="text-3xl font-bold gradient-text mb-2">Upload Numbers</h1>
+    <p class="text-gray-400">Add single numbers or bulk upload via CSV</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <!-- Single Number Form -->
+    <div class="glassmorphism p-6 rounded-xl" data-aos="fade-up" data-aos-delay="100">
+      <h2 class="text-xl font-semibold mb-4">Add Single Number</h2>
+      <form method="post" class="space-y-4">
+        {% csrf_token %}
+        {{ single_form.non_field_errors }}
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-300 mb-2">Phone Number</label>
+          {{ single_form.value }}
+          {% if single_form.value.errors %}
+            <p class="text-red-400 text-sm mt-1">{{ single_form.value.errors|join:", " }}</p>
+          {% endif %}
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-300 mb-2">Price (₦)</label>
+          {{ single_form.price }}
+          {% if single_form.price.errors %}
+            <p class="text-red-400 text-sm mt-1">{{ single_form.price.errors|join:", " }}</p>
+          {% endif %}
+        </div>
+
+        <button type="submit" name="single_submit" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-2 px-4 rounded-lg hover:opacity-90 transition-all duration-200 transform hover:scale-105">
+          Add Number
+        </button>
+      </form>
+    </div>
+
+    <!-- CSV Upload Form -->
+    <div class="glassmorphism p-6 rounded-xl" data-aos="fade-up" data-aos-delay="200">
+      <h2 class="text-xl font-semibold mb-4">Bulk Upload (CSV)</h2>
+      <form method="post" enctype="multipart/form-data" class="space-y-4">
+        {% csrf_token %}
+        {{ csv_form.non_field_errors }}
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-300 mb-2">CSV File</label>
+          <div class="flex items-center justify-center w-full">
+            <label class="w-full flex flex-col items-center px-4 py-6 bg-white/10 text-gray-300 rounded-lg border-2 border-dashed border-gray-400 cursor-pointer hover:border-blue-500 transition-colors duration-200">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+              </svg>
+              <span class="text-sm">Drag & Drop or Click to Select</span>
+              {{ csv_form.csv_file }}
+            </label>
+          </div>
+          {% if csv_form.csv_file.errors %}
+            <p class="text-red-400 text-sm mt-1">{{ csv_form.csv_file.errors|join:", " }}</p>
+          {% endif %}
+        </div>
+
+        <div class="bg-blue-900/20 p-4 rounded-lg">
+          <h3 class="text-sm font-medium text-blue-300 mb-2">CSV Format</h3>
+          <pre class="text-xs text-gray-400">value,price
+07012345678,500.00
+08011223344,1000.00</pre>
+        </div>
+
+        <button type="submit" name="csv_submit" class="w-full bg-gradient-to-r from-green-600 to-teal-600 text-white py-2 px-4 rounded-lg hover:opacity-90 transition-all duration-200 transform hover:scale-105">
+          Upload CSV
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Recently Added Numbers -->
+  {% if recent_numbers %}
+  <div class="glassmorphism p-6 rounded-xl mt-8" data-aos="fade-up" data-aos-delay="300">
+    <h2 class="text-xl font-semibold mb-4">Recently Added Numbers</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <thead>
+          <tr class="text-left border-b border-white/10">
+            <th class="pb-3 text-gray-400">Number</th>
+            <th class="pb-3 text-gray-400">Price</th>
+            <th class="pb-3 text-gray-400">Status</th>
+            <th class="pb-3 text-gray-400">Added</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for number in recent_numbers %}
+          <tr class="border-b border-white/5 hover:bg-white/5">
+            <td class="py-3 font-mono">{{ number.value }}</td>
+            <td class="py-3 text-green-400">₦{{ number.price }}</td>
+            <td class="py-3">
+              {% if number.is_sold %}
+              <span class="inline-flex items-center px-2 py-1 rounded-full bg-red-500/20 text-red-300 text-sm">
+                Sold
+              </span>
+              {% else %}
+              <span class="inline-flex items-center px-2 py-1 rounded-full bg-green-500/20 text-green-300 text-sm">
+                Available
+              </span>
+              {% endif %}
+            </td>
+            <td class="py-3 text-gray-400">{{ number.created_at|timesince }} ago</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if messages %}
+  <div class="mt-8 space-y-2">
+    {% for message in messages %}
+      <div class="p-4 rounded-lg {% if message.tags == 'success' %}bg-green-500/20 text-green-300{% elif message.tags == 'error' %}bg-red-500/20 text-red-300{% else %}bg-blue-500/20 text-blue-300{% endif %} animate-fade-in-down">
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

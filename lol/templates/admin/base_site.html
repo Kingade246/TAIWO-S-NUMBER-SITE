@@ -1,0 +1,119 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }} | {{ site_title|default:_('Number Marketplace Admin') }}{% endblock %}
+
+{% block extrastyle %}
+<style>
+  :root {
+    --primary: #1e40af;
+    --secondary: #3b82f6;
+    --accent: #60a5fa;
+    --primary-fg: #fff;
+  }
+
+  /* Header */
+  #header {
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    color: var(--primary-fg);
+  }
+
+  #header a:link, #header a:visited {
+    color: var(--primary-fg);
+  }
+
+  /* Sidebar */
+  .module h2, .module caption, .inline-group h2 {
+    background: var(--secondary);
+    color: var(--primary-fg);
+  }
+
+  div.breadcrumbs {
+    background: var(--accent);
+  }
+
+  /* Buttons */
+  .button, input[type=submit], input[type=button], .submit-row input, a.button {
+    background: var(--primary);
+    color: var(--primary-fg);
+  }
+
+  .button:hover, input[type=submit]:hover, input[type=button]:hover {
+    background: var(--secondary);
+  }
+
+  .button.default, input[type=submit].default {
+    background: var(--primary);
+  }
+
+  .button.default:hover, input[type=submit].default:hover {
+    background: var(--secondary);
+  }
+
+  /* Links */
+  a:link, a:visited {
+    color: var(--primary);
+  }
+
+  /* Dashboard */
+  .dashboard .module table th {
+    background: var(--secondary);
+    color: var(--primary-fg);
+  }
+
+  .dashboard .module table tr:hover {
+    background: #f0f9ff;
+  }
+
+  /* Custom Styles */
+  .object-tools a:link, .object-tools a:visited {
+    background: var(--primary);
+  }
+
+  .object-tools a:hover {
+    background: var(--secondary);
+  }
+
+  #content-related .module h2 {
+    background: var(--primary);
+    color: var(--primary-fg);
+  }
+
+  .selector-chosen h2 {
+    background: var(--primary) !important;
+  }
+</style>
+{% endblock %}
+
+{% block branding %}
+<h1 id="site-name">
+  <a href="{% url 'admin:index' %}">
+    Number Marketplace Administration
+  </a>
+</h1>
+{% endblock %}
+
+{% block nav-global %}
+<div style="padding: 10px 40px; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); margin: 0 -40px;">
+    <a href="{% url 'admin:market_country_changelist' %}" 
+       style="margin-right: 20px; color: white; text-decoration: none; display: inline-block; padding: 5px 15px; border-radius: 5px; background: rgba(255, 255, 255, 0.1);">
+        🌍 Countries
+    </a>
+    <a href="{% url 'admin:market_number_changelist' %}" 
+       style="margin-right: 20px; color: white; text-decoration: none; display: inline-block; padding: 5px 15px; border-radius: 5px; background: rgba(255, 255, 255, 0.1);">
+        📱 Numbers
+    </a>
+    <a href="{% url 'admin:market_number_add' %}" 
+       style="margin-right: 20px; color: white; text-decoration: none; display: inline-block; padding: 5px 15px; border-radius: 5px; background: rgba(255, 255, 255, 0.1);">
+        ➕ Add Number
+    </a>
+    <a href="{% url 'admin:market_country_add' %}" 
+       style="margin-right: 20px; color: white; text-decoration: none; display: inline-block; padding: 5px 15px; border-radius: 5px; background: rgba(255, 255, 255, 0.1);">
+        ➕ Add Country
+    </a>
+    <a href="/" target="_blank" 
+       style="color: white; text-decoration: none; display: inline-block; padding: 5px 15px; border-radius: 5px; background: rgba(59, 130, 246, 0.5);">
+        🌐 View Website
+    </a>
+</div>
+{% endblock %}

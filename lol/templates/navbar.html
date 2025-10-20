@@ -1,0 +1,201 @@
+{% load static %}
+
+<nav class="bg-blue-900/80 backdrop-blur-sm border-b border-white/10 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="flex items-center justify-between h-14">
+            <!-- Logo Section -->
+            <div class="flex-shrink-0 flex items-center">
+                <a href="{% url 'home' %}" class="text-lg font-bold flex items-center space-x-2">
+                    <span class="text-xl">📱</span>
+                    <span class="text-white">
+                        NumberMarket
+                    </span>
+                </a>
+            </div>
+
+            <!-- Navigation Links - Desktop -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="{% url 'home' %}" 
+                   class="nav-link text-gray-300 hover:text-white px-3 py-2 rounded-lg transition-all duration-300 {% if request.path == '/' %}bg-white/10{% endif %}">
+                    <span class="flex items-center space-x-2">
+                        <span>🏠</span>
+                        <span>Home</span>
+                    </span>
+                </a>
+                <a href="{% url 'numbers' %}" 
+                   class="nav-link text-gray-300 hover:text-white px-3 py-2 rounded-lg transition-all duration-300 {% if 'numbers' in request.path %}bg-white/10{% endif %}">
+                    <span class="flex items-center space-x-2">
+                        <span>🔍</span>
+                        <span>Browse Numbers</span>
+                    </span>
+                </a>
+                <a href="{% url 'countries' %}" 
+                   class="nav-link text-gray-300 hover:text-white px-3 py-2 rounded-lg transition-all duration-300 {% if 'countries' in request.path %}bg-white/10{% endif %}">
+                    <span class="flex items-center space-x-2">
+                        <span>🌍</span>
+                        <span>Countries</span>
+                    </span>
+                </a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard' %}" 
+                       class="nav-link text-gray-300 hover:text-white px-3 py-2 rounded-lg transition-all duration-300 {% if 'dashboard' in request.path %}bg-white/10{% endif %}">
+                        <span class="flex items-center space-x-2">
+                            <span>📊</span>
+                            <span>Dashboard</span>
+                        </span>
+                    </a>
+                    <div class="relative group">
+                        <button class="flex items-center space-x-2 text-gray-300 hover:text-white px-3 py-2 rounded-lg transition-all duration-300">
+                            <span>👤</span>
+                            <span>{{ user.username }}</span>
+                            <svg class="w-4 h-4 transition-transform duration-300 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <!-- Dropdown Menu -->
+                        <div class="absolute right-0 mt-2 w-48 rounded-xl glass-effect shadow-lg py-1 hidden group-hover:block transition-all duration-300">
+                            <a href="{% url 'profile' %}" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10 transition-colors duration-300">
+                                <span class="flex items-center space-x-2">
+                                    <span>⚙️</span>
+                                    <span>Profile Settings</span>
+                                </span>
+                            </a>
+                            <a href="{% url 'my_numbers' %}" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10 transition-colors duration-300">
+                                <span class="flex items-center space-x-2">
+                                    <span>📱</span>
+                                    <span>My Numbers</span>
+                                </span>
+                            </a>
+                            {% if user.is_staff %}
+                            <a href="{% url 'admin:index' %}" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10 transition-colors duration-300">
+                                <span class="flex items-center space-x-2">
+                                    <span>🔧</span>
+                                    <span>Admin Panel</span>
+                                </span>
+                            </a>
+                            {% endif %}
+                            <hr class="border-white/10 my-1">
+                            <a href="{% url 'logout' %}" class="block px-4 py-2 text-sm text-red-400 hover:text-red-300 hover:bg-white/10 transition-colors duration-300">
+                                <span class="flex items-center space-x-2">
+                                    <span>🚪</span>
+                                    <span>Logout</span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="flex items-center space-x-4">
+                        <a href="{% url 'login' %}" 
+                           class="glass-effect px-6 py-2 rounded-lg text-white hover:bg-white/10 transition-all duration-300 transform hover:scale-105">
+                            Login
+                        </a>
+                        <a href="{% url 'register' %}" 
+                           class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-lg text-white transition-all duration-300 transform hover:scale-105 hover:shadow-lg">
+                            Register
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden flex items-center">
+                <button type="button" class="mobile-menu-button glass-effect inline-flex items-center justify-center p-2 rounded-lg text-gray-400 hover:text-white focus:outline-none" aria-controls="mobile-menu" aria-expanded="false">
+                    <svg class="block h-6 w-6 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="md:hidden hidden transition-all duration-300 ease-in-out" id="mobile-menu">
+        <div class="px-2 pt-2 pb-3 space-y-1 glass-effect">
+            <a href="{% url 'home' %}" 
+               class="block text-gray-300 hover:text-white hover:bg-white/10 px-3 py-2 rounded-lg text-base font-medium transition-all duration-300 {% if request.path == '/' %}bg-white/10{% endif %}">
+                <span class="flex items-center space-x-2">
+                    <span>🏠</span>
+                    <span>Home</span>
+                </span>
+            </a>
+            <a href="{% url 'numbers' %}" 
+               class="block text-gray-300 hover:text-white hover:bg-white/10 px-3 py-2 rounded-lg text-base font-medium transition-all duration-300 {% if 'numbers' in request.path %}bg-white/10{% endif %}">
+                <span class="flex items-center space-x-2">
+                    <span>🔍</span>
+                    <span>Browse Numbers</span>
+                </span>
+            </a>
+            <a href="{% url 'countries' %}" 
+               class="block text-gray-300 hover:text-white hover:bg-white/10 px-3 py-2 rounded-lg text-base font-medium transition-all duration-300 {% if 'countries' in request.path %}bg-white/10{% endif %}">
+                <span class="flex items-center space-x-2">
+                    <span>🌍</span>
+                    <span>Countries</span>
+                </span>
+            </a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}" 
+                   class="block text-gray-300 hover:text-white hover:bg-white/10 px-3 py-2 rounded-lg text-base font-medium transition-all duration-300 {% if 'dashboard' in request.path %}bg-white/10{% endif %}">
+                    <span class="flex items-center space-x-2">
+                        <span>📊</span>
+                        <span>Dashboard</span>
+                    </span>
+                </a>
+                <a href="{% url 'profile' %}" 
+                   class="block text-gray-300 hover:text-white hover:bg-white/10 px-3 py-2 rounded-lg text-base font-medium transition-all duration-300">
+                    <span class="flex items-center space-x-2">
+                        <span>⚙️</span>
+                        <span>Profile Settings</span>
+                    </span>
+                </a>
+                <a href="{% url 'my_numbers' %}" 
+                   class="block text-gray-300 hover:text-white hover:bg-white/10 px-3 py-2 rounded-lg text-base font-medium transition-all duration-300">
+                    <span class="flex items-center space-x-2">
+                        <span>📱</span>
+                        <span>My Numbers</span>
+                    </span>
+                </a>
+                {% if user.is_staff %}
+                <a href="{% url 'admin:index' %}" 
+                   class="block text-gray-300 hover:text-white hover:bg-white/10 px-3 py-2 rounded-lg text-base font-medium transition-all duration-300">
+                    <span class="flex items-center space-x-2">
+                        <span>🔧</span>
+                        <span>Admin Panel</span>
+                    </span>
+                </a>
+                {% endif %}
+                <a href="{% url 'logout' %}" 
+                   class="block text-red-400 hover:text-red-300 hover:bg-white/10 px-3 py-2 rounded-lg text-base font-medium transition-all duration-300">
+                    <span class="flex items-center space-x-2">
+                        <span>🚪</span>
+                        <span>Logout</span>
+                    </span>
+                </a>
+            {% else %}
+                <div class="pt-4 pb-3 border-t border-white/10 space-y-2">
+                    <a href="{% url 'login' %}" 
+                       class="block w-full text-center px-4 py-2 text-base font-medium text-white glass-effect hover:bg-white/10 rounded-lg transition-all duration-300">
+                        Login
+                    </a>
+                    <a href="{% url 'register' %}" 
+                       class="block w-full text-center px-4 py-2 text-base font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-all duration-300">
+                        Register
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<!-- JavaScript for Mobile Menu Toggle -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const mobileMenuButton = document.querySelector('.mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = mobileMenuButton.querySelector('svg');
+        
+        mobileMenuButton.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.style.transform = mobileMenu.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(90deg)';
+        });
+    });
+</script>

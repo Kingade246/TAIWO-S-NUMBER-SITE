@@ -1,0 +1,61 @@
+
+  <div class="max-w-md w-full mx-auto" data-aos="fade-up">
+    <div class="text-center mb-8">
+      <h2 class="text-3xl font-bold gradient-text">Welcome Back</h2>
+      <p class="mt-2 text-gray-400">Sign in to access your premium numbers</p>
+    </div>
+
+    <div class="glassmorphism p-8 rounded-2xl">
+      <form method="post" class="space-y-6">
+        {% csrf_token %}
+        
+        <div class="space-y-4">
+          <!-- Username field -->
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-2" for="{{ form.username.id_for_label }}">
+              Username
+            </label>
+            <div class="relative">
+              <input type="text" name="{{ form.username.name }}" id="{{ form.username.id_for_label }}" class="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              {% if form.username.errors %}
+                <div class="text-red-400 text-sm mt-1">{{ form.username.errors|join:", " }}</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Password field -->
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-2" for="{{ form.password.id_for_label }}">
+              Password
+            </label>
+            <div class="relative">
+              <input type="password" name="{{ form.password.name }}" id="{{ form.password.id_for_label }}" class="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              {% if form.password.errors %}
+                <div class="text-red-400 text-sm mt-1">{{ form.password.errors|join:", " }}</div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        {% if form.non_field_errors %}
+          <div class="p-4 rounded-lg bg-red-500/20 border border-red-500/40">
+            {% for error in form.non_field_errors %}
+              <p class="text-red-400 text-sm">{{ error }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-2 px-4 rounded-lg hover:opacity-90 transition-opacity duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-900">
+          Sign In
+        </button>
+      </form>
+
+      <div class="mt-6 text-center">
+        <p class="text-sm text-gray-400">
+          Don't have an account? 
+          <a href="/auth/register/" class="text-blue-400 hover:text-blue-300 transition-colors duration-200">Create one now</a>
+        </p>
+      </div>
+    </div>
+  </div>
+

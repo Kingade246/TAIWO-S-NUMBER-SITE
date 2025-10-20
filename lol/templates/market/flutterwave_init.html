@@ -1,0 +1,8 @@
+{% extends 'market/base.html' %}
+{% block content %}
+  <h2>Flutterwave Payment</h2>
+  <p>Reference: {{ payment.reference }}</p>
+  <p>Amount: ₦{{ payment.amount }}</p>
+  <p>This demo page would redirect to Flutterwave with public key: {{ flutter_pk }}</p>
+  <p>Simulate verification by POSTing to /payments/verify/ with reference={{ payment.reference }} and status=success</p>
+{% endblock %}

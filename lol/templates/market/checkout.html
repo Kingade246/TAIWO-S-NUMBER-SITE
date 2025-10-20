@@ -1,0 +1,15 @@
+{% extends 'market/base.html' %}
+{% block content %}
+  <h2 class="text-2xl font-bold mb-4">Checkout</h2>
+  <div class="bg-white p-4 rounded shadow">
+    <p>Total: ₦{{ total }}</p>
+    <form method="post">{% csrf_token %}
+      <label>Payment Gateway</label>
+      <select name="gateway" class="p-2 border">
+        <option value="paystack">Paystack</option>
+        <option value="flutterwave">Flutterwave</option>
+      </select>
+      <button class="mt-4 bg-green-500 text-white px-4 py-2 rounded">Pay</button>
+    </form>
+  </div>
+{% endblock %}
